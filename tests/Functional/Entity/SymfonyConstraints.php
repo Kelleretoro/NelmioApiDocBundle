@@ -65,10 +65,22 @@ class SymfonyConstraints
     private $propertyChoiceWithCallbackWithoutClass;
 
     /**
-     * @var string[]
+     * @var list<string>
      */
     #[Assert\Choice(multiple: true, choices: ['choice1', 'choice2'])]
     private $propertyChoiceWithMultiple;
+
+    /**
+     * @var string[]
+     */
+    #[Assert\Choice(multiple: true, choices: ['choice1', 'choice2'])]
+    private $propertyChoiceWithMultipleOldAnnotation;
+
+    /**
+     * @var string
+     */
+    #[Assert\Choice(choices: ['choice1', 'choice2'], match: false)]
+    private $propertyChoiceWithMatchFalse;
 
     /**
      * @var int
@@ -194,6 +206,16 @@ class SymfonyConstraints
     public function setPropertyChoiceWithMultiple(array $propertyChoiceWithMultiple): void
     {
         $this->propertyChoiceWithMultiple = $propertyChoiceWithMultiple;
+    }
+
+    public function setPropertyChoiceWithMultipleOldAnnotation(array $propertyChoiceWithMultipleOldAnnotation): void
+    {
+        $this->propertyChoiceWithMultipleOldAnnotation = $propertyChoiceWithMultipleOldAnnotation;
+    }
+
+    public function setPropertyChoiceWithMatchFalse(string $propertyChoiceWithMatchFalse): void
+    {
+        $this->propertyChoiceWithMatchFalse = $propertyChoiceWithMatchFalse;
     }
 
     public function setPropertyExpression(int $propertyExpression): void

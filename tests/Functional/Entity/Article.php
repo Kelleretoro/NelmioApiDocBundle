@@ -11,16 +11,16 @@
 
 namespace Nelmio\ApiDocBundle\Tests\Functional\Entity;
 
-use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 class Article
 {
     #[Groups(['light'])]
-    public function setAuthor(User $author)
+    public function setAuthor(User $author): void
     {
     }
 
-    public function setContent(string $content)
+    public function setContent(string $content): void
     {
     }
 }

@@ -18,11 +18,11 @@ class Bar
 {
     public $things;
     /**
-     * @var array
+     * @var list
      */
     public $moreThings;
 
-    public function addThing(array $thing)
+    public function addThing(array $thing): void
     {
     }
 }

@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /*
  * This file is part of the NelmioApiDocBundle package.
  *
@@ -17,11 +15,20 @@ use OpenApi\Attributes as OA;
 
 class ArrayQueryModel
 {
+    /**
+     * @var list<int>
+     */
     public array $ids;
+    /**
+     * @var list<int> $productIds
+     */
     #[OA\Property(description: 'List of product ids', type: 'array', items: new OA\Items(type: 'integer'))]
-    private ?array $productIds = null;
+    private array $productIds;
 
-    public function getProductIds(): ?array
+    /**
+     * @return list<int>
+     */
+    public function getProductIds(): array
     {
         return $this->productIds;
     }

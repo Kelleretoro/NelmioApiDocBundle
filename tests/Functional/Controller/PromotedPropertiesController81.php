@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /*
  * This file is part of the NelmioApiDocBundle package.
  *
@@ -16,7 +14,7 @@ namespace Nelmio\ApiDocBundle\Tests\Functional\Controller;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Tests\Functional\Entity\EntityWithPromotedPropertiesWithDefaults;
 use OpenApi\Attributes as OA;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 class PromotedPropertiesController81
 {
@@ -31,7 +29,7 @@ class PromotedPropertiesController81
     #[OA\RequestBody(
         content: new Model(type: EntityWithPromotedPropertiesWithDefaults::class),
     )]
-    public function entityWithPromotedPropertiesWithDefaults()
+    public function entityWithPromotedPropertiesWithDefaults(): void
     {
     }
 }

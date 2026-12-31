@@ -97,11 +97,20 @@ class SymfonyConstraintAnnotationReader
             } elseif ($attribute instanceof Assert\Regex) {
                 $this->appendPattern($property, $attribute->getHtmlPattern());
             } elseif ($attribute instanceof Assert\Count) {
-                if (isset($attribute->min)) {
-                    $property->minItems = $attribute->min;
-                }
-                if (isset($attribute->max)) {
-                    $property->maxItems = $attribute->max;
+                if ('object' === $property->type) {
+                    if (isset($attribute->min)) {
+                        $property->minProperties = $attribute->min;
+                    }
+                    if (isset($attribute->max)) {
+                        $property->maxProperties = $attribute->max;
+                    }
+                } else {
+                    if (isset($attribute->min)) {
+                        $property->minItems = $attribute->min;
+                    }
+                    if (isset($attribute->max)) {
+                        $property->maxItems = $attribute->max;
+                    }
                 }
             } elseif ($attribute instanceof Assert\Choice) {
                 $this->applyEnumFromChoiceConstraint($property, $attribute, $reflection);
@@ -160,14 +169,36 @@ class SymfonyConstraintAnnotationReader
     private function applyEnumFromChoiceConstraint(OA\Schema $property, Assert\Choice $choice, $reflection): void
     {
         if (null !== $choice->callback) {
-            $enumValues = \call_user_func(\is_array($choice->callback) ? $choice->callback : [$reflection->class, $choice->callback]);
+            if ($choice->callback instanceof \Closure) {
+                $enumValues = ($choice->callback)();
+            } else {
+                // Non-static methods are skipped: Symfony calls them on the validated object, which is unavailable here
+                $callable = \is_array($choice->callback) ? $choice->callback : [$reflection->class, $choice->callback];
+                if (!\is_callable($callable) && !\is_callable($callable = $choice->callback)) {
+                    return;
+                }
+
+                $enumValues = \call_user_func($callable);
+            }
+
+            if (!\is_array($enumValues)) {
+                return;
+            }
         } else {
             $enumValues = $choice->choices;
         }
 
         $setEnumOnThis = $property;
         if ($choice->multiple) {
+            Util::modifyAnnotationValue($property, 'type', 'array');
             $setEnumOnThis = Util::getChild($property, OA\Items::class);
+        }
+
+        // With match: false, the choices are the values that are not allowed
+        if (!$choice->match) {
+            $setEnumOnThis->not = Util::createChild($setEnumOnThis, OA\Schema::class, ['enum' => array_values($enumValues)]);
+
+            return;
         }
 
         $setEnumOnThis->enum = array_values($enumValues);

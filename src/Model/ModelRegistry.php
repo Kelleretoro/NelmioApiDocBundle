@@ -92,7 +92,7 @@ final class ModelRegistry
     {
         $hash = $model->getHash();
 
-        $identifier = $this->determineModelName($model);
+        $identifier = $this->typeToString($model->getTypeInfo()).'::'.$this->determineModelName($model);
 
         $schema = null;
         if (!isset($this->names[$hash])) {
@@ -119,7 +119,7 @@ final class ModelRegistry
             $this->unregistered = array_unique($this->unregistered);
             // Only store schema if it was successfully generated
             if (null !== $schema) {
-                $this->schemaToModelMap[$identifier][$schemaJson ?? json_encode($schema)] = $model;
+                $this->schemaToModelMap[$identifier][$schemaJson] = $model;
             }
         }
 
@@ -212,7 +212,9 @@ final class ModelRegistry
             'schema'
         );
         $i = 1;
-        while (\in_array($name, $names, true)) {
+        // register() creates the schema only after recursively describing nested models,
+        // so a name already handed out to another model is not necessarily in $names yet.
+        while (\in_array($name, $names, true) || isset($this->registeredModelNames[$name])) {
             if (isset($this->registeredModelNames[$name])) {
                 $this->logger->info(\sprintf('Can not assign a name for the model, the name "%s" has already been taken.', $name), [
                     'model' => $this->modelToArray($model),
@@ -287,9 +289,9 @@ final class ModelRegistry
         } elseif ($type->isCollection()) {
             if (null !== $collectionType = ($type->getCollectionValueTypes()[0] ?? null)) {
                 return $this->typeToString($collectionType).'[]';
-            } else {
-                return 'mixed[]';
             }
+
+            return 'mixed[]';
         }
 
         return $type->getBuiltinType();

@@ -2,23 +2,18 @@
     "required": [
         "untypedArray",
         "arrayOfIntegers",
-        "listOfIntegers",
-        "shortArrayOfIntegers"
+        "listOfIntegers"
     ],
     "properties": {
         "untypedArray": {
             "oneOf": [
                 {
                     "type": "array",
-                    "items": {
-                        "nullable": true
-                    }
+                    "items": {}
                 },
                 {
                     "type": "object",
-                    "additionalProperties": {
-                        "nullable": true
-                    }
+                    "additionalProperties": {}
                 }
             ]
         },
@@ -44,13 +39,7 @@
                 "type": "integer"
             }
         },
-        "shortArrayOfIntegers": {
-            "type": "array",
-            "items": {
-                "type": "integer"
-            }
-        },
-        "shortArrayOfIntegersNullable": {
+        "listOfIntegersNullable": {
             "type": "array",
             "items": {
                 "type": "integer"

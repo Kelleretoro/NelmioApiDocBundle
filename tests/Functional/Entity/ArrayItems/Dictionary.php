@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /*
  * This file is part of the NelmioApiDocBundle package.
  *
@@ -26,7 +24,7 @@ class Dictionary
     public $compoundOptions;
 
     /**
-     * @var array<array<string, string|int>>
+     * @var list<array<string, string|int>>
      */
     public $nestedCompoundOptions;
 

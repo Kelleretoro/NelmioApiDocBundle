@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /*
  * This file is part of the NelmioApiDocBundle package.
  *
@@ -42,6 +40,7 @@ final class GenericClassDescriber implements TypeDescriberInterface, ModelRegist
 
     public function describe(Type $type, Schema $schema, array $context = []): void
     {
+        /** @var ObjectType $wrappedType */
         $wrappedType = $type->getWrappedType();
         $reflectionClass = new \ReflectionClass($wrappedType->getClassName());
 

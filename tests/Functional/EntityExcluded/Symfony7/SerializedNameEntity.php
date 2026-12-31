@@ -11,7 +11,7 @@
 
 namespace Nelmio\ApiDocBundle\Tests\Functional\EntityExcluded\Symfony7;
 
-use Symfony\Component\Serializer\Annotation\SerializedName;
+use Symfony\Component\Serializer\Attribute\SerializedName;
 
 /**
  * @author Guilhem N. <guilhem.niot@gmail.com>
@@ -28,7 +28,7 @@ class SerializedNameEntity
      * Tests serialized name feature.
      */
     #[SerializedName('notwhatyouthink')]
-    public function setBar(string $bar)
+    public function setBar(string $bar): void
     {
     }
 }

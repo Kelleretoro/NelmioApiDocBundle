@@ -15,18 +15,26 @@ jobs:
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     steps:
       - name: "Checkout"
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.event.pull_request.head.ref }}
-      - uses: actions/setup-node@v6
+      - uses: pnpm/setup@v3
         with:
-          node-version: '20.x'
-      - run: yarn install
+          runtime: node@22
+          package-json-file: utils/package.json
+          cache-dependency-path: utils/pnpm-lock.yaml
+          cache: true
+          install: false
+      - run: pnpm install --ignore-scripts
       - name: Swagger UI
-        run: yarn run swagger
+        run: pnpm run swagger
       - name: Redocly
-        run: yarn run redoc
+        run: pnpm run redoc
+      - name: Scalar
+        run: pnpm run scalar
+      - name: Stoplight
+        run: pnpm run stoplight
       - uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "[dependabot-skip] Update UI files"

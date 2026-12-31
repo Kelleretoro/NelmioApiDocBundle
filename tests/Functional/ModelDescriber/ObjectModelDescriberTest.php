@@ -15,11 +15,13 @@ use Nelmio\ApiDocBundle\Model\Model;
 use Nelmio\ApiDocBundle\Model\ModelRegistry;
 use Nelmio\ApiDocBundle\ModelDescriber\ObjectModelDescriber;
 use Nelmio\ApiDocBundle\OpenApiPhp\Util;
+use Nelmio\ApiDocBundle\Tests\Functional\LegacyNullable;
 use Nelmio\ApiDocBundle\Tests\Functional\WebTestCase;
 use OpenApi\Annotations as OA;
 use OpenApi\Annotations\OpenApi;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\PropertyInfo\Type as LegacyType;
+use Symfony\Component\TypeInfo\Type;
 
 class ObjectModelDescriberTest extends WebTestCase
 {
@@ -43,7 +45,7 @@ class ObjectModelDescriberTest extends WebTestCase
      */
     public function testItDescribes(string $class, string $fixtureDir): void
     {
-        $model = new Model(new LegacyType('object', false, $class));
+        $model = new Model(Type::object($class));
         $schema = new OA\Schema([
             'type' => 'object',
         ]);
@@ -55,20 +57,23 @@ class ObjectModelDescriberTest extends WebTestCase
         }
 
         if (!file_exists($fixtureDir)) {
-            file_put_contents($fixtureDir, $schema->toJson());
+            file_put_contents($fixtureDir, LegacyNullable::upgradeJson($schema->toJson()));
         }
 
         self::assertSame(
             self::getFixture($fixtureDir),
-            $schema->toJson(),
+            LegacyNullable::upgradeJson($schema->toJson()),
         );
     }
 
     public static function provideFixtures(): \Generator
     {
+        // Fixtures in Fixtures/TypeInfo only describe correctly through the TypeInfo
+        // component, they are provided by ObjectModelDescriberTypeInfoTest instead.
         $finder = new Finder();
         $entityFiles = $finder->files()
             ->in(__DIR__.'/Fixtures')
+            ->exclude('TypeInfo')
             ->name('*.php')
             ->sortByCaseInsensitiveName();
 
@@ -88,6 +93,15 @@ class ObjectModelDescriberTest extends WebTestCase
 
             if (!$classExists) {
                 self::markTestIncomplete(\sprintf('The class "%s" does not exist.', $fullyQualifiedClassName));
+            }
+
+            if (!class_exists(LegacyType::class) && file_exists($fixtureDir = __DIR__.'/Fixtures/TypeInfo/'.$file->getFilenameWithoutExtension().'.json')) {
+                yield [
+                    $fullyQualifiedClassName,
+                    $fixtureDir,
+                ];
+
+                continue;
             }
 
             yield [

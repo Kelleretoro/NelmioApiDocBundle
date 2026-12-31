@@ -11,7 +11,7 @@
 
 namespace Nelmio\ApiDocBundle\Tests\Functional\Controller;
 
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 #[Route(host: 'api.example.com')]
 class UndocumentedController
@@ -20,7 +20,7 @@ class UndocumentedController
      * This path is excluded by the config (only /api allowed).
      */
     #[Route('/undocumented', methods: ['GET'])]
-    public function undocumentedAction()
+    public function undocumentedAction(): void
     {
     }
 }

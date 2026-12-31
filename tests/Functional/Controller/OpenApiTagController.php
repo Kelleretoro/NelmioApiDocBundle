@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /*
  * This file is part of the NelmioApiDocBundle package.
  *
@@ -14,20 +12,20 @@ declare(strict_types=1);
 namespace Nelmio\ApiDocBundle\Tests\Functional\Controller;
 
 use OpenApi\Attributes as OA;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 #[OA\Tag(name: 'My tag name', description: 'My description of the tag', externalDocs: new OA\ExternalDocumentation(url: 'https://example.com'))]
 class OpenApiTagController
 {
     #[Route('/some_post', methods: ['POST'])]
     #[OA\Response(response: '200', description: '')]
-    public function somePost()
+    public function somePost(): void
     {
     }
 
     #[Route('/some_get', methods: ['GET'])]
     #[OA\Response(response: '200', description: '')]
-    public function someGet()
+    public function someGet(): void
     {
     }
 }

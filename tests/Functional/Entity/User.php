@@ -30,7 +30,7 @@ class User
     /**
      * User Roles Comment.
      *
-     * @var string[]
+     * @var list<string>
      */
     #[OA\Property(description: 'User roles', title: 'roles', example: '["ADMIN","SUPERUSER"]', default: ['user'])]
     private $roles;
@@ -60,7 +60,7 @@ class User
     private $createdAt;
 
     /**
-     * @var User[]
+     * @var list<User>
      */
     private $users;
 
@@ -70,7 +70,7 @@ class User
     private $friend;
 
     /**
-     * @var User[]|null
+     * @var list<User>|null
      */
     private $friends;
 
@@ -85,60 +85,60 @@ class User
      */
     private $dateAsInterface;
 
-    public function setMoney(float $money)
+    public function setMoney(float $money): void
     {
         $this->money = $money;
     }
 
     #[OA\Property(example: 1)]
-    public function setId(int $id)
+    public function setId(int $id): void
     {
         $this->id = $id;
     }
 
-    public function setEmail($email)
+    public function setEmail($email): void
     {
         $this->email = $email;
     }
 
     /**
-     * @param string[] $roles
+     * @param list<string> $roles
      */
-    public function setRoles(array $roles)
+    public function setRoles(array $roles): void
     {
         $this->roles = $roles;
     }
 
-    public function setLocation(string $location)
+    public function setLocation(string $location): void
     {
     }
 
-    public function setFriendsNumber(int $friendsNumber)
+    public function setFriendsNumber(int $friendsNumber): void
     {
         $this->friendsNumber = $friendsNumber;
     }
 
-    public function setCreatedAt(\DateTime $createAt)
+    public function setCreatedAt(\DateTime $createAt): void
     {
     }
 
-    public function setUsers(array $users)
+    public function setUsers(array $users): void
     {
     }
 
-    public function setFriend(?self $friend = null)
+    public function setFriend(?self $friend = null): void
     {
     }
 
-    public function setFriends(array $friends = [])
+    public function setFriends(array $friends = []): void
     {
     }
 
-    public function setDummy(Dummy $dummy)
+    public function setDummy(Dummy $dummy): void
     {
     }
 
-    public function setStatus(string $status)
+    public function setStatus(string $status): void
     {
     }
 
@@ -147,7 +147,7 @@ class User
         return $this->dateAsInterface;
     }
 
-    public function setDateAsInterface(\DateTimeInterface $dateAsInterface)
+    public function setDateAsInterface(\DateTimeInterface $dateAsInterface): void
     {
         $this->dateAsInterface = $dateAsInterface;
     }

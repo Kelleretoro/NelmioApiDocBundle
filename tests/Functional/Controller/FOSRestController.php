@@ -13,7 +13,7 @@ namespace Nelmio\ApiDocBundle\Tests\Functional\Controller;
 
 use FOS\RestBundle\Controller\Annotations\QueryParam;
 use FOS\RestBundle\Controller\Annotations\RequestParam;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Constraints\DateTime;
 use Symfony\Component\Validator\Constraints\IsTrue;
 use Symfony\Component\Validator\Constraints\Regex;
@@ -30,7 +30,7 @@ class FOSRestController
     #[RequestParam(name: 'datetimeAlt', requirements: new DateTime('c'))]
     #[RequestParam(name: 'datetimeNoFormat', requirements: new DateTime())]
     #[RequestParam(name: 'date', requirements: new DateTime('Y-m-d'))]
-    public function fosrestAction()
+    public function fosrestAction(): void
     {
     }
 
@@ -43,7 +43,7 @@ class FOSRestController
     #[RequestParam(name: 'datetimeAlt', requirements: new DateTime('c'))]
     #[RequestParam(name: 'datetimeNoFormat', requirements: new DateTime())]
     #[RequestParam(name: 'date', requirements: new DateTime('Y-m-d'))]
-    public function fosrestAttributesAction()
+    public function fosrestAttributesAction(): void
     {
     }
 }

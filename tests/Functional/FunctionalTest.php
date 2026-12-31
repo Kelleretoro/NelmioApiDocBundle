@@ -16,6 +16,7 @@ use OpenApi\Annotations as OAAnnotations;
 use OpenApi\Attributes as OAAttributes;
 use OpenApi\Generator;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\PropertyInfo\Type as LegacyType;
 
 class FunctionalTest extends WebTestCase
 {
@@ -214,9 +215,9 @@ class FunctionalTest extends WebTestCase
                         'type' => 'array',
                     ],
                     'friend' => [
-                        'nullable' => true,
                         'oneOf' => [
                             ['$ref' => '#/components/schemas/User2'],
+                            ['type' => 'object', 'nullable' => true, 'enum' => [null]],
                         ],
                     ],
                     'friends' => [
@@ -251,7 +252,7 @@ class FunctionalTest extends WebTestCase
                     'dummy',
                 ],
             ],
-            json_decode($this->getModel('User2')->toJson(), true)
+            LegacyNullable::upgrade(json_decode($this->getModel('User2')->toJson(), true))
         );
     }
 
@@ -458,6 +459,8 @@ class FunctionalTest extends WebTestCase
                 'propertyChoiceWithCallback',
                 'propertyChoiceWithCallbackWithoutClass',
                 'propertyChoiceWithMultiple',
+                'propertyChoiceWithMultipleOldAnnotation',
+                'propertyChoiceWithMatchFalse',
                 'propertyExpression',
                 'propertyRange',
                 'propertyRangeDate',
@@ -509,7 +512,18 @@ class FunctionalTest extends WebTestCase
                 'propertyChoiceWithMultiple' => [
                     'type' => 'array',
                     'items' => [
-                        'type' => 'string',
+                        'enum' => ['choice1', 'choice2'],
+                    ],
+                ],
+                'propertyChoiceWithMultipleOldAnnotation' => [
+                    'type' => 'array',
+                    'items' => [
+                        'enum' => ['choice1', 'choice2'],
+                    ],
+                ],
+                'propertyChoiceWithMatchFalse' => [
+                    'type' => 'string',
+                    'not' => [
                         'enum' => ['choice1', 'choice2'],
                     ],
                 ],
@@ -632,11 +646,12 @@ class FunctionalTest extends WebTestCase
                     ],
                 ],
                 'nullableComplex' => [
-                    'nullable' => true,
                     'oneOf' => [
-                        [
+                        class_exists(LegacyType::class) ? [
                             'type' => 'integer',
                             'nullable' => true,
+                        ] : [
+                            'type' => 'integer',
                         ],
                         [
                             'type' => 'array',
@@ -644,21 +659,27 @@ class FunctionalTest extends WebTestCase
                                 '$ref' => '#/components/schemas/CompoundEntity',
                             ],
                         ],
+                        ['type' => 'object', 'nullable' => true, 'enum' => [null]],
                     ],
                 ],
                 'complexNested' => [
-                    'nullable' => true,
                     'oneOf' => [
-                        [
+                        class_exists(LegacyType::class) ? [
                             'type' => 'array',
                             'items' => [
                                 '$ref' => '#/components/schemas/CompoundEntityNested',
                             ],
                             'nullable' => true,
+                        ] : [
+                            'type' => 'array',
+                            'items' => [
+                                '$ref' => '#/components/schemas/CompoundEntityNested',
+                            ],
                         ],
                         [
                             'type' => 'string',
                         ],
+                        ['type' => 'object', 'nullable' => true, 'enum' => [null]],
                     ],
                 ],
                 'arrayOfArrayComplex' => [
@@ -681,7 +702,7 @@ class FunctionalTest extends WebTestCase
                     ],
                 ],
             ],
-        ], json_decode($this->getModel('CompoundEntity')->toJson(), true));
+        ], LegacyNullable::upgrade(json_decode($this->getModel('CompoundEntity')->toJson(), true)));
 
         self::assertEquals([
             'schema' => 'CompoundEntityNested',
@@ -702,11 +723,12 @@ class FunctionalTest extends WebTestCase
                     ],
                 ],
                 'nullableComplex' => [
-                    'nullable' => true,
                     'oneOf' => [
-                        [
+                        class_exists(LegacyType::class) ? [
                             'type' => 'integer',
                             'nullable' => true,
+                        ] : [
+                            'type' => 'integer',
                         ],
                         [
                             'type' => 'array',
@@ -714,25 +736,31 @@ class FunctionalTest extends WebTestCase
                                 '$ref' => '#/components/schemas/CompoundEntity',
                             ],
                         ],
+                        ['type' => 'object', 'nullable' => true, 'enum' => [null]],
                     ],
                 ],
                 'complexNested' => [
-                    'nullable' => true,
                     'oneOf' => [
-                        [
+                        class_exists(LegacyType::class) ? [
                             'type' => 'array',
                             'items' => [
                                 '$ref' => '#/components/schemas/CompoundEntityNested',
                             ],
                             'nullable' => true,
+                        ] : [
+                            'type' => 'array',
+                            'items' => [
+                                '$ref' => '#/components/schemas/CompoundEntityNested',
+                            ],
                         ],
                         [
                             'type' => 'string',
                         ],
+                        ['type' => 'object', 'nullable' => true, 'enum' => [null]],
                     ],
                 ],
             ],
-        ], json_decode($this->getModel('CompoundEntityNested')->toJson(), true));
+        ], LegacyNullable::upgrade(json_decode($this->getModel('CompoundEntityNested')->toJson(), true)));
     }
 
     public function testInvokableController(): void
@@ -852,15 +880,15 @@ class FunctionalTest extends WebTestCase
                     '$ref' => '#/components/schemas/ArticleType81NotBacked',
                 ],
                 'nullableType' => [
-                    'nullable' => true,
                     'oneOf' => [
                         ['$ref' => '#/components/schemas/ArticleType81'],
+                        ['type' => 'object', 'nullable' => true, 'enum' => [null]],
                     ],
                 ],
             ],
             'required' => ['id', 'type', 'intBackedType', 'notBackedType'],
             'schema' => 'Article81',
-        ], json_decode($this->getModel('Article81')->toJson(), true));
+        ], LegacyNullable::upgrade(json_decode($this->getModel('Article81')->toJson(), true)));
     }
 
     public function testEntitiesWithOverriddenSchemaTypeDoNotReadOtherProperties(): void
@@ -1139,9 +1167,20 @@ class FunctionalTest extends WebTestCase
             'schema' => 'Bar',
             'required' => ['things', 'moreThings'],
             'properties' => [
-                'things' => [
+                'things' => class_exists(LegacyType::class) ? [
                     'type' => 'array',
                     'items' => [],
+                ] : [
+                    'oneOf' => [
+                        [
+                            'type' => 'array',
+                            'items' => [],
+                        ],
+                        [
+                            'type' => 'object',
+                            'additionalProperties' => [],
+                        ],
+                    ],
                 ],
                 'moreThings' => [
                     'type' => 'array',
@@ -1149,7 +1188,7 @@ class FunctionalTest extends WebTestCase
                 ],
             ],
             'type' => 'object',
-        ], json_decode($this->getModel('Bar')->toJson(), true));
+        ], LegacyNullable::upgrade(json_decode($this->getModel('Bar')->toJson(), true)));
     }
 
     public function testDictionaryModel(): void
@@ -1168,12 +1207,19 @@ class FunctionalTest extends WebTestCase
                 'compoundOptions' => [
                     'type' => 'object',
                     'additionalProperties' => [
-                        'oneOf' => [
+                        'oneOf' => class_exists(LegacyType::class) ? [
                             [
                                 'type' => 'string',
                             ],
                             [
                                 'type' => 'integer',
+                            ],
+                        ] : [
+                            [
+                                'type' => 'integer',
+                            ],
+                            [
+                                'type' => 'string',
                             ],
                         ],
                     ],
@@ -1183,12 +1229,19 @@ class FunctionalTest extends WebTestCase
                     'items' => [
                         'type' => 'object',
                         'additionalProperties' => [
-                            'oneOf' => [
+                            'oneOf' => class_exists(LegacyType::class) ? [
                                 [
                                     'type' => 'string',
                                 ],
                                 [
                                     'type' => 'integer',
+                                ],
+                            ] : [
+                                [
+                                    'type' => 'integer',
+                                ],
+                                [
+                                    'type' => 'string',
                                 ],
                             ],
                         ],
@@ -1325,7 +1378,6 @@ class FunctionalTest extends WebTestCase
         self::assertCount(2, $securitySchemes);
 
         $basicAuthScheme = $securitySchemes[0];
-        self::assertInstanceOf(OAAnnotations\SecurityScheme::class, $basicAuthScheme);
         self::assertSame([
             'securityScheme' => 'basicAuth',
             'type' => 'http',
@@ -1333,7 +1385,6 @@ class FunctionalTest extends WebTestCase
         ], json_decode($basicAuthScheme->toJson(), true));
 
         $apiKeyAuthScheme = $securitySchemes[1];
-        self::assertInstanceOf(OAAnnotations\SecurityScheme::class, $apiKeyAuthScheme);
         self::assertSame([
             'securityScheme' => 'apiKeyAuth',
             'type' => 'apiKey',

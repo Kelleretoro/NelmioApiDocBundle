@@ -33,6 +33,7 @@ use Nelmio\ApiDocBundle\RouteDescriber\RouteArgumentDescriber\SymfonyMapQueryStr
 use Nelmio\ApiDocBundle\RouteDescriber\RouteArgumentDescriber\SymfonyMapRequestPayloadDescriber;
 use Nelmio\ApiDocBundle\RouteDescriber\RouteArgumentDescriber\SymfonyMapUploadedFileDescriber;
 use Nelmio\ApiDocBundle\Routing\FilteredRouteCollectionBuilder;
+use Nelmio\ApiDocBundle\TypeDescriber\TypeDescriberInterface;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\Argument\TaggedIteratorArgument;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -173,7 +174,7 @@ final class NelmioApiDocExtension extends Extension implements PrependExtensionI
             ->addTag('container.service_locator')
             ->addArgument(array_combine(
                 array_keys($config['areas']),
-                array_map(function ($area) { return new Reference(\sprintf('nelmio_api_doc.generator.%s', $area)); }, array_keys($config['areas']))
+                array_map(static function ($area) { return new Reference(\sprintf('nelmio_api_doc.generator.%s', $area)); }, array_keys($config['areas']))
             ));
 
         if (true === $config['type_info']) {
@@ -187,6 +188,10 @@ final class NelmioApiDocExtension extends Extension implements PrependExtensionI
         // Add autoconfiguration for model describer
         $container->registerForAutoconfiguration(ModelDescriberInterface::class)
             ->addTag('nelmio_api_doc.model_describer');
+
+        // Add autoconfiguration for type describer
+        $container->registerForAutoconfiguration(TypeDescriberInterface::class)
+            ->addTag('nelmio_api_doc.type_describer');
 
         // Import services needed for each library
         $loader->load('php_doc.php');
@@ -267,7 +272,8 @@ final class NelmioApiDocExtension extends Extension implements PrependExtensionI
                     $container->getParameter('nelmio_api_doc.use_validation_groups'),
                     $contextFactory,
                 ])
-                ->addTag('nelmio_api_doc.model_describer', ['priority' => 50]);
+                ->addTag('nelmio_api_doc.model_describer', ['priority' => 50])
+                ->addTag('kernel.reset', ['method' => 'reset']);
 
             // Bazinga Hateoas metadata support
             if (isset($bundles['BazingaHateoasBundle'])) {
@@ -277,7 +283,8 @@ final class NelmioApiDocExtension extends Extension implements PrependExtensionI
                     ->setArguments([
                         new Reference('hateoas.configuration.metadata_factory'),
                         new Reference('nelmio_api_doc.model_describers.jms.inner'),
-                    ]);
+                    ])
+                    ->addTag('kernel.reset', ['method' => 'reset']);
             }
         } else {
             $container->removeDefinition('nelmio_api_doc.model_describers.object_fallback');
@@ -294,7 +301,7 @@ final class NelmioApiDocExtension extends Extension implements PrependExtensionI
      */
     private function findNameAliases(array $names, string $area): array
     {
-        $nameAliases = array_filter($names, function (array $aliasInfo) use ($area) {
+        $nameAliases = array_filter($names, static function (array $aliasInfo) use ($area) {
             return [] === $aliasInfo['areas'] || \in_array($area, $aliasInfo['areas'], true);
         });
 

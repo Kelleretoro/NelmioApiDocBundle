@@ -27,11 +27,12 @@ use Nelmio\ApiDocBundle\Util\LegacyTypeConverter;
 use OpenApi\Annotations as OA;
 use OpenApi\Generator;
 use Symfony\Component\TypeInfo\Type\ObjectType;
+use Symfony\Contracts\Service\ResetInterface;
 
 /**
  * Uses the JMS metadata factory to extract input/output model information.
  */
-class JMSModelDescriber implements ModelDescriberInterface, ModelRegistryAwareInterface
+class JMSModelDescriber implements ModelDescriberInterface, ModelRegistryAwareInterface, ResetInterface
 {
     use ApplyOpenApiDiscriminatorTrait;
     use ModelRegistryAwareTrait;
@@ -79,6 +80,13 @@ class JMSModelDescriber implements ModelDescriberInterface, ModelRegistryAwareIn
         $this->mediaTypes = $mediaTypes;
         $this->useValidationGroups = $useValidationGroups;
         $this->contextFactory = $contextFactory;
+    }
+
+    public function reset(): void
+    {
+        $this->contexts = [];
+        $this->metadataStacks = [];
+        $this->propertyTypeUseGroupsCache = [];
     }
 
     public function describe(Model $model, OA\Schema $schema): void
@@ -146,13 +154,13 @@ class JMSModelDescriber implements ModelDescriberInterface, ModelRegistryAwareIn
             if (null !== $item->getter) {
                 try {
                     $reflections[] = new \ReflectionMethod($item->class, $item->getter);
-                } catch (\ReflectionException $ignored) {
+                } catch (\ReflectionException) {
                 }
             }
             if (null !== $item->setter) {
                 try {
                     $reflections[] = new \ReflectionMethod($item->class, $item->setter);
-                } catch (\ReflectionException $ignored) {
+                } catch (\ReflectionException) {
                 }
             }
 
@@ -250,7 +258,7 @@ class JMSModelDescriber implements ModelDescriberInterface, ModelRegistryAwareIn
         }
 
         $groupsExclusion = $context->getExclusionStrategy();
-        if (!($groupsExclusion instanceof GroupsExclusionStrategy)) {
+        if (!$groupsExclusion instanceof GroupsExclusionStrategy) {
             return null;
         }
 
@@ -279,7 +287,7 @@ class JMSModelDescriber implements ModelDescriberInterface, ModelRegistryAwareIn
             if (null !== $this->factory->getMetadataForClass($className)) {
                 return true;
             }
-        } catch (\ReflectionException $e) {
+        } catch (\ReflectionException) {
         }
 
         return false;
@@ -361,7 +369,10 @@ class JMSModelDescriber implements ModelDescriberInterface, ModelRegistryAwareIn
             $modelRef = $this->modelRegistry->register($model);
 
             $customFields = (array) $property->jsonSerialize();
-            unset($customFields['property']);
+            unset(
+                $customFields['property'],
+                $customFields['nullable'],
+            );
             if ([] === $customFields) { // no custom fields
                 $property->ref = $modelRef;
             } else {
@@ -418,7 +429,7 @@ class JMSModelDescriber implements ModelDescriberInterface, ModelRegistryAwareIn
             $this->propertyTypeUseGroupsCache[$type['name']] = false;
 
             return false;
-        } catch (\ReflectionException $e) {
+        } catch (\ReflectionException) {
             $this->propertyTypeUseGroupsCache[$type['name']] = null;
 
             return null;

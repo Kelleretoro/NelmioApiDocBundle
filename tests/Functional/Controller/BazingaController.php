@@ -14,7 +14,7 @@ namespace Nelmio\ApiDocBundle\Tests\Functional\Controller;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Tests\Functional\Entity\BazingaUser;
 use OpenApi\Attributes as OA;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 #[Route(host: 'api.example.com')]
 class BazingaController
@@ -25,7 +25,7 @@ class BazingaController
         description: 'Success',
         content: new Model(type: BazingaUser::class)
     )]
-    public function userAction()
+    public function userAction(): void
     {
     }
 
@@ -35,7 +35,7 @@ class BazingaController
         description: 'Success',
         content: new Model(type: BazingaUser::class, groups: ['foo'])
     )]
-    public function userGroupAction()
+    public function userGroupAction(): void
     {
     }
 }

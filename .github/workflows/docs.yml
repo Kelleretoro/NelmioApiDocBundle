@@ -4,6 +4,9 @@ on:
     push: ~
     pull_request: ~
 
+permissions:
+    contents: read
+
 jobs:
     doctor-rst:
         name: Lint (DOCtor-RST)
@@ -12,7 +15,9 @@ jobs:
 
         steps:
             -   name: "Checkout"
-                uses: actions/checkout@v6
+                uses: actions/checkout@v7
+                with:
+                    persist-credentials: false
 
             -   name: "Create cache dir"
                 run: mkdir .cache
@@ -22,12 +27,12 @@ jobs:
                 id: extract_base_branch
 
             -   name: "Cache DOCtor-RST"
-                uses: actions/cache@v4
+                uses: actions/cache@v6
                 with:
                     path: .cache
                     key: ${{ runner.os }}-doctor-rst-${{ steps.extract_base_branch.outputs.branch }}
 
             -   name: "Run DOCtor-RST"
-                uses: docker://oskarstark/doctor-rst
+                uses: docker://ghcr.io/oskarstark/doctor-rst:1.90.0
                 with:
                     args: --short --error-format=github --cache-file=/github/workspace/.cache/doctor-rst.cache

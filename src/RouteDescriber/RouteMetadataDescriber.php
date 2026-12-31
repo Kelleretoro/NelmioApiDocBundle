@@ -88,7 +88,7 @@ final class RouteMetadataDescriber implements RouteDescriberInterface
 
         $operationParameters = Generator::UNDEFINED !== $operation->parameters ? $operation->parameters : [];
         /** @var OA\Parameter $parameter */
-        foreach ($operationParameters as $id => $parameter) {
+        foreach ($operationParameters as $parameter) {
             $ref = $parameter->ref;
             if (Generator::UNDEFINED === $ref) {
                 // we only concern ourselves with '$ref' parameters, so continue the loop
@@ -127,9 +127,8 @@ final class RouteMetadataDescriber implements RouteDescriberInterface
                 if ('' === $part || 0 === preg_match(self::ALPHANUM_EXPANDED_REGEX, $part)) {
                     // we check a complex regex expression containing | - abort in that case
                     return [];
-                } else {
-                    $requirements[] = $part;
                 }
+                $requirements[] = $part;
             }
         }
 

@@ -14,7 +14,7 @@ namespace Nelmio\ApiDocBundle\Tests\Functional\Controller;
 use Nelmio\ApiDocBundle\Tests\Functional\Entity\Article81;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 class MapRequestPayloadArray
 {
@@ -23,7 +23,7 @@ class MapRequestPayloadArray
     public function createArticleFromMapRequestPayloadArray(
         #[MapRequestPayload(type: Article81::class)]
         array $articles,
-    ) {
+    ): void {
     }
 
     #[Route('/article_map_request_payload_nullable_array', methods: ['POST'])]
@@ -31,6 +31,6 @@ class MapRequestPayloadArray
     public function createArticleFromMapRequestPayloadNullableArray(
         #[MapRequestPayload(type: Article81::class)]
         ?array $nullableArticles,
-    ) {
+    ): void {
     }
 }

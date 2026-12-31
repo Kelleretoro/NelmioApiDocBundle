@@ -17,11 +17,14 @@ use Nelmio\ApiDocBundle\Tests\Functional\Controller\SecuredApiController;
 use OpenApi\Annotations as OA;
 use OpenApi\Processors\CleanUnusedComponents;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 use Symfony\Component\HttpKernel\Kernel;
+use Symfony\Component\PropertyInfo\PropertyInfoExtractor;
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
+use Symfony\Component\TypeInfo\Type as TypeInfoType;
 
 /**
  * Fairly intensive functional tests because the Kernel is recreated for each test.
@@ -53,7 +56,7 @@ final class ControllerTest extends WebTestCase
     {
         $fixtureName = null !== $fixtureSuffix ? $controller.'.'.$fixtureSuffix : $controller;
 
-        $routingConfiguration = function (RoutingConfigurator &$routes) use ($controller, $extraRoutes) {
+        $routingConfiguration = static function (RoutingConfigurator &$routes) use ($controller, $extraRoutes) {
             if (null !== $extraRoutes) {
                 ($extraRoutes)($routes);
             }
@@ -71,12 +74,33 @@ final class ControllerTest extends WebTestCase
 
         // Create the fixture if it does not exist
         if (!file_exists($fixtureDir = __DIR__.'/Fixtures/'.$fixtureName.'.json')) {
-            file_put_contents($fixtureDir, $apiDefinition->toJson());
+            file_put_contents($fixtureDir, LegacyNullable::upgradeJson($apiDefinition->toJson()));
         }
 
-        self::assertSame(
-            self::getFixture($fixtureDir),
-            $this->getOpenApiDefinition()->toJson(),
+        $expected = json_decode(self::getFixture($fixtureDir), false, 512, \JSON_THROW_ON_ERROR);
+        $actual = LegacyNullable::upgrade(json_decode($this->getOpenApiDefinition()->toJson(), false, 512, \JSON_THROW_ON_ERROR));
+
+        self::assertEquals(
+            self::normalizeOpenApiDecodedForComparison($expected),
+            self::normalizeOpenApiDecodedForComparison($actual),
+        );
+    }
+
+    #[Group('jms-serializer')]
+    #[Group('hateoas')]
+    public function testJmsModelOptOut(): void
+    {
+        $this->testControllers(
+            'JmsOptOutController',
+            null,
+            [new JMSSerializerBundle()],
+            [
+                'nelmio_api_doc' => [
+                    'models' => [
+                        'use_jms' => true,
+                    ],
+                ],
+            ],
         );
     }
 
@@ -94,26 +118,13 @@ final class ControllerTest extends WebTestCase
             ],
         ];
 
-        yield 'JMS model opt out' => [
-            'JmsOptOutController',
-            null,
-            [new JMSSerializerBundle()],
-            [
-                'nelmio_api_doc' => [
-                    'models' => [
-                        'use_jms' => true,
-                    ],
-                ],
-            ],
-        ];
-
         yield 'https://github.com/nelmio/NelmioApiDocBundle/issues/2209' => [
             'Controller2209',
         ];
 
         yield 'MapQueryString' => [
             'MapQueryStringController',
-            null,
+            class_exists(TypeInfoType::class) && method_exists(PropertyInfoExtractor::class, 'getType') ? 'MapQueryStringController-type_info' : 'MapQueryStringController',
             [],
             [
                 // Enable serializer
@@ -148,7 +159,7 @@ final class ControllerTest extends WebTestCase
 
         yield 'https://github.com/nelmio/NelmioApiDocBundle/issues/2191' => [
             'MapQueryStringController',
-            'cleanup-components',
+            class_exists(TypeInfoType::class) && method_exists(PropertyInfoExtractor::class, 'getType') ? 'cleanup-components-type_info' : 'cleanup-components',
             [],
             [
                 // Enable serializer
@@ -322,9 +333,43 @@ final class ControllerTest extends WebTestCase
             yield 'Symfony 7.1 MapUploadedFile attribute' => [
                 'MapUploadedFileController',
             ];
+
+            yield 'MapUploadedFile combined with MapRequestPayload' => [
+                'MapUploadedFileWithRequestPayloadController',
+                null,
+                [],
+                [
+                    'framework' => [
+                        'property_info' => [
+                            'enabled' => true,
+                        ],
+                        'serializer' => [
+                            'enabled' => true,
+                            'enable_attributes' => true,
+                        ],
+                        'validation' => [
+                            'enabled' => true,
+                            'enable_attributes' => true,
+                            'static_method' => [
+                                'loadValidatorMetadata',
+                            ],
+                            'translation_domain' => 'validators',
+                            'email_validation_mode' => 'html5',
+                            'mapping' => [
+                                'paths' => [],
+                            ],
+                            'not_compromised_password' => [
+                                'enabled' => true,
+                                'endpoint' => null,
+                            ],
+                            'auto_mapping' => [],
+                        ],
+                    ],
+                ],
+            ];
         }
 
-        yield 'https://github.com/nelmio/NelmioApiDocBundle/issues/2224' => [
+        yield 'VendorExtension' => [
             null,
             'VendorExtension',
             [],
@@ -338,6 +383,20 @@ final class ControllerTest extends WebTestCase
                                 'test' => 'Test vendor extension',
                             ],
                             'x-build' => '#SomeCommitHash',
+                        ],
+                        'x-metadata' => [
+                            'test' => 'Test metadata vendor extension',
+                            'buildHash' => '#SomeCommitHash',
+                        ],
+                        'x-tagGroups' => [
+                            [
+                                'name' => 'Group 1',
+                                'tags' => ['tag1', 'tag2'],
+                            ],
+                            [
+                                'name' => 'Group 2',
+                                'tags' => ['tag3', 'tag4'],
+                            ],
                         ],
                         'components' => [
                             'schemas' => [
@@ -582,7 +641,7 @@ final class ControllerTest extends WebTestCase
                 ],
             ],
             [],
-            function (RoutingConfigurator $routes) {
+            static function (RoutingConfigurator $routes) {
                 $routes->add('security-manually-registered', '/security-manually-registered')
                     ->controller([SecuredApiController::class, 'fetchArticleAction'])
                     ->methods(['GET']);
@@ -623,7 +682,7 @@ final class ControllerTest extends WebTestCase
                 'web_custom_controller' => (new Definition(SecuredApiController::class))
                 ->setPublic(true),
             ],
-            function (RoutingConfigurator $routes) {
+            static function (RoutingConfigurator $routes) {
                 $routes->add('route_name', '/')
                     ->controller('web_custom_controller::fetchArticleAction')
                     ->methods(['GET']);
@@ -652,7 +711,7 @@ final class ControllerTest extends WebTestCase
                 'web_custom_controller' => (new Definition(SecuredApiController::class))
                     ->setPublic(true),
             ],
-            function (RoutingConfigurator $routes) {
+            static function (RoutingConfigurator $routes) {
                 $routes->add('route_name', '/')
                     ->controller('web_custom_controller::fetchArticleAction')
                     ->methods(['GET']);
@@ -675,6 +734,160 @@ final class ControllerTest extends WebTestCase
         yield 'Custom model names' => [
             'CustomModelNameController',
         ];
+
+        yield 'Context attribute on properties' => [
+            'ContextAttributeController',
+            null,
+            [],
+            [
+                'framework' => [
+                    'property_info' => [
+                        'enabled' => true,
+                    ],
+                    'serializer' => [
+                        'enabled' => true,
+                        'enable_attributes' => true,
+                    ],
+                    'validation' => [
+                        'enabled' => true,
+                        'enable_attributes' => true,
+                        'static_method' => [
+                            'loadValidatorMetadata',
+                        ],
+                        'translation_domain' => 'validators',
+                        'email_validation_mode' => 'html5',
+                        'mapping' => [
+                            'paths' => [],
+                        ],
+                        'not_compromised_password' => [
+                            'enabled' => true,
+                            'endpoint' => null,
+                        ],
+                        'auto_mapping' => [],
+                    ],
+                ],
+            ],
+        ];
+
+        yield 'Context attribute on a self-referencing property' => [
+            'SelfReferencingContextController',
+            null,
+            [],
+            [
+                'framework' => [
+                    'property_info' => [
+                        'enabled' => true,
+                    ],
+                    'serializer' => [
+                        'enabled' => true,
+                        'enable_attributes' => true,
+                    ],
+                    'validation' => [
+                        'enabled' => true,
+                        'enable_attributes' => true,
+                        'static_method' => [
+                            'loadValidatorMetadata',
+                        ],
+                        'translation_domain' => 'validators',
+                        'email_validation_mode' => 'html5',
+                        'mapping' => [
+                            'paths' => [],
+                        ],
+                        'not_compromised_password' => [
+                            'enabled' => true,
+                            'endpoint' => null,
+                        ],
+                        'auto_mapping' => [],
+                    ],
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * Drops unreferenced component schemas so comparisons match across PHP/Swagger-PHP versions
+     * (e.g. CleanUnusedComponents may leave different leftovers for inlined MapQueryString models).
+     *
+     * @return \stdClass|object
+     */
+    private static function normalizeOpenApiDecodedForComparison(object $openApi): object
+    {
+        $copy = json_decode(json_encode($openApi, \JSON_THROW_ON_ERROR), false, 512, \JSON_THROW_ON_ERROR);
+        if (!isset($copy->components->schemas) || !\is_object($copy->components->schemas)) {
+            return $copy;
+        }
+
+        $needed = self::collectReferencedComponentSchemaNames($copy);
+        $schemas = $copy->components->schemas;
+        foreach (array_keys(get_object_vars($schemas)) as $name) {
+            if (!isset($needed[$name])) {
+                unset($schemas->{$name});
+            }
+        }
+
+        return $copy;
+    }
+
+    /**
+     * @return array<string, true>
+     */
+    private static function collectReferencedComponentSchemaNames(object $openApi): array
+    {
+        $needed = [];
+        $queue = [];
+        $paths = $openApi->paths ?? null;
+        if (\is_object($paths)) {
+            foreach (self::collectSchemaRefsFromNode($paths) as $r) {
+                $queue[] = $r;
+            }
+        }
+
+        while ([] !== $queue) {
+            $name = array_pop($queue);
+            if (isset($needed[$name])) {
+                continue;
+            }
+            $needed[$name] = true;
+            if (!isset($openApi->components->schemas->{$name})) {
+                continue;
+            }
+            foreach (self::collectSchemaRefsFromNode($openApi->components->schemas->{$name}) as $r) {
+                if (!isset($needed[$r])) {
+                    $queue[] = $r;
+                }
+            }
+        }
+
+        return $needed;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function collectSchemaRefsFromNode(mixed $node): array
+    {
+        if (\is_object($node)) {
+            $refs = [];
+            foreach (get_object_vars($node) as $k => $v) {
+                if ('$ref' === $k && \is_string($v) && preg_match('~^#/components/schemas/(.+)$~', $v, $m)) {
+                    $refs[] = $m[1];
+                }
+                $refs = array_merge($refs, self::collectSchemaRefsFromNode($v));
+            }
+
+            return $refs;
+        }
+
+        if (\is_array($node)) {
+            $refs = [];
+            foreach ($node as $v) {
+                $refs = array_merge($refs, self::collectSchemaRefsFromNode($v));
+            }
+
+            return $refs;
+        }
+
+        return [];
     }
 
     private static function getFixture(string $fixture): string

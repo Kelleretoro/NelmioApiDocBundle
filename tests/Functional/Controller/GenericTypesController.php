@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /*
  * This file is part of the NelmioApiDocBundle package.
  *
@@ -26,7 +24,7 @@ class GenericTypesController
         content: new Model(type: GenericTypes::class),
     )]
     #[Route('/generic-types', methods: ['GET'])]
-    public function genericTypesAction()
+    public function genericTypesAction(): void
     {
     }
 }

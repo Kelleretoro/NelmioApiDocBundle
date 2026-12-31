@@ -11,8 +11,11 @@
 
 namespace Nelmio\ApiDocBundle\Tests\Functional;
 
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\HttpKernel\KernelInterface;
 
+#[Group('jms-serializer')]
+#[Group('hateoas')]
 class JMSFunctionalTest extends WebTestCase
 {
     protected function setUp(): void
@@ -140,6 +143,9 @@ class JMSFunctionalTest extends WebTestCase
                 'best_friend' => [
                     '$ref' => '#/components/schemas/User',
                 ],
+                'not_null_friend' => [
+                    '$ref' => '#/components/schemas/User',
+                ],
                 'status' => [
                     'type' => 'string',
                     'title' => 'Whether this user is enabled or disabled.',
@@ -212,6 +218,7 @@ class JMSFunctionalTest extends WebTestCase
                     'type' => 'integer',
                 ],
             ],
+            'required' => ['not_null_friend'],
             'schema' => 'JMSUser',
         ], json_decode($this->getModel('JMSUser')->toJson(), true));
 

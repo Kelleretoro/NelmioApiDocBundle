@@ -13,7 +13,7 @@ namespace Nelmio\ApiDocBundle\Tests\Functional\Controller;
 
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 class MapQueryParameterController
 {
@@ -30,7 +30,7 @@ class MapQueryParameterController
         string $someString,
         #[MapQueryParameter]
         array $someArray,
-    ) {
+    ): void {
     }
 
     #[Route('/article_map_query_parameter_validate_filters', methods: ['GET'])]
@@ -54,7 +54,7 @@ class MapQueryParameterController
         string $regexp,
         #[MapQueryParameter(filter: \FILTER_VALIDATE_URL)]
         string $url,
-    ) {
+    ): void {
     }
 
     #[Route('/article_map_query_parameter_nullable', methods: ['GET'])]
@@ -62,7 +62,7 @@ class MapQueryParameterController
     public function fetchArticleFromMapQueryParameterNullable(
         #[MapQueryParameter]
         ?int $id,
-    ) {
+    ): void {
     }
 
     #[Route('/article_map_query_parameter_default', methods: ['GET'])]
@@ -70,7 +70,7 @@ class MapQueryParameterController
     public function fetchArticleFromMapQueryParameterDefault(
         #[MapQueryParameter]
         int $id = 123,
-    ) {
+    ): void {
     }
 
     #[Route('/article_map_query_parameter_overwrite_parameters', methods: ['GET'])]
@@ -93,7 +93,7 @@ class MapQueryParameterController
         ?int $id,
         #[MapQueryParameter]
         ?string $changedType,
-    ) {
+    ): void {
     }
 
     #[Route('/article_map_query_parameter_invalid_regexp', methods: ['GET'])]
@@ -101,7 +101,7 @@ class MapQueryParameterController
     public function fetchArticleWithInvalidRegexp(
         #[MapQueryParameter(filter: \FILTER_VALIDATE_REGEXP, options: ['regexp' => 'This is not a valid regexp'])]
         string $regexp,
-    ) {
+    ): void {
     }
 
     #[Route('/article_map_query_parameter_unsupported_flag', methods: ['GET'])]
@@ -109,7 +109,7 @@ class MapQueryParameterController
     public function fetchArticleWithUnsupportedRegexpFlag(
         #[MapQueryParameter(filter: \FILTER_VALIDATE_REGEXP, options: ['regexp' => '/\ZUnsupportedFlag/'])]
         string $regexp,
-    ) {
+    ): void {
     }
 
     #[Route('/article_map_query_parameter_replaced_flag', methods: ['GET'])]
@@ -117,6 +117,30 @@ class MapQueryParameterController
     public function fetchArticleWithReplacedRegexpFlag(
         #[MapQueryParameter(filter: \FILTER_VALIDATE_REGEXP, options: ['regexp' => '/\ADifferentFlag/'])]
         string $regexp,
-    ) {
+    ): void {
+    }
+
+    #[Route('/article_map_query_parameter_name_from_context', methods: ['GET'])]
+    #[OA\Response(response: '200', description: '')]
+    public function fetchArticleWithParameterNamesFromContext(
+        #[MapQueryParameter]
+        #[OA\QueryParameter(
+            description: 'User ID from parameter context',
+            schema: new OA\Schema(type: 'integer', minimum: 1)
+        )]
+        int $userId,
+        #[MapQueryParameter]
+        #[OA\QueryParameter(
+            description: 'Search query from parameter context',
+            schema: new OA\Schema(type: 'string', minLength: 3)
+        )]
+        string $searchQuery,
+        #[MapQueryParameter]
+        #[OA\QueryParameter(
+            description: 'Page number from parameter context',
+            schema: new OA\Schema(type: 'integer', minimum: 1, maximum: 100)
+        )]
+        int $pageNumber,
+    ): void {
     }
 }

@@ -39,8 +39,13 @@
                     },
                     "nullablePromotedPropertyWithDefault": {
                         "type": "string",
-                        "default": null,
-                        "nullable": true
+                        "nullable": true,
+                        "default": null
+                    },
+                    "additionalNullablePromotedPropertyWithDefaultAndPrefix": {
+                        "type": "string",
+                        "nullable": true,
+                        "default": null
                     }
                 },
                 "type": "object"

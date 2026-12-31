@@ -1,5 +1,266 @@
 # CHANGELOG
 
+## [5.14.0](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.13.2...v5.14.0) (2026-11-17)
+
+
+### Features
+
+* **deps:** drop unmaintained Symfony 7.2 & 7.3 ([#2781](https://github.com/nelmio/NelmioApiDocBundle/issues/2781)) ([61ceb4a](https://github.com/nelmio/NelmioApiDocBundle/commit/61ceb4a9700eae65fc7af161019871ecd0370364))
+
+
+### Bug Fixes
+
+* only set date-time format when no format is defined ([#2854](https://github.com/nelmio/NelmioApiDocBundle/issues/2854)) ([ad95c55](https://github.com/nelmio/NelmioApiDocBundle/commit/ad95c55f66eb1e1a1cfe0a9c5b2de439a8ee30dc))
+* validate model attributes against the configured OpenAPI version ([#2858](https://github.com/nelmio/NelmioApiDocBundle/issues/2858)) ([29816ad](https://github.com/nelmio/NelmioApiDocBundle/commit/29816ad866c403d551139df95f48928a6e2ad8cf))
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @scalar/api-reference from 1.75.1 to 1.78.0 in /utils ([#2860](https://github.com/nelmio/NelmioApiDocBundle/issues/2860)) ([1d314e5](https://github.com/nelmio/NelmioApiDocBundle/commit/1d314e59813fc65bbdef5b5f3e7cc738a0ea4e0e))
+* **deps:** bump fast-xml-parser from 5.11.1 to 5.12.0 in /utils ([#2857](https://github.com/nelmio/NelmioApiDocBundle/issues/2857)) ([b1646d5](https://github.com/nelmio/NelmioApiDocBundle/commit/b1646d5a436a0fdf1d0b408f0cde2034bef8f10b))
+* **deps:** bump swagger-ui-dist from 5.34.0 to 5.34.1 in /utils ([#2856](https://github.com/nelmio/NelmioApiDocBundle/issues/2856)) ([5196b2d](https://github.com/nelmio/NelmioApiDocBundle/commit/5196b2de22cc5cf306ee73d80c9adcca77aeae12))
+
+## [5.13.2](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.13.1...v5.13.2) (2026-10-30)
+
+
+### Bug Fixes
+
+* abstract Choice callback handling during schema generation ([#2839](https://github.com/nelmio/NelmioApiDocBundle/issues/2839)) ([d78b900](https://github.com/nelmio/NelmioApiDocBundle/commit/d78b900995e30a77942f651f5bd88729638a57c0))
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @scalar/api-reference from 1.72.2 to 1.75.1 in /utils ([#2840](https://github.com/nelmio/NelmioApiDocBundle/issues/2840)) ([9bafe99](https://github.com/nelmio/NelmioApiDocBundle/commit/9bafe99f30f3d21bec9b6c98138d1679a22a3527))
+* **deps:** bump @stoplight/elements from 9.0.25 to 9.0.29 in /utils ([#2841](https://github.com/nelmio/NelmioApiDocBundle/issues/2841)) ([5ae79ff](https://github.com/nelmio/NelmioApiDocBundle/commit/5ae79ff679465ec47ab03f3bd1b53e5b1de83708))
+* **deps:** bump dompurify from 3.4.16 to 3.4.17 in /utils ([#2846](https://github.com/nelmio/NelmioApiDocBundle/issues/2846)) ([36f6849](https://github.com/nelmio/NelmioApiDocBundle/commit/36f684908a6a1800454975fc296e3014bf9af69e))
+* **deps:** bump source-map-js from 1.2.1 to 1.2.2 in /utils ([#2832](https://github.com/nelmio/NelmioApiDocBundle/issues/2832)) ([dd17e7a](https://github.com/nelmio/NelmioApiDocBundle/commit/dd17e7a407906bb092d01bd228734d05ab7e5937))
+* **deps:** bump swagger-ui-dist from 5.33.0 to 5.34.0 in /utils ([#2843](https://github.com/nelmio/NelmioApiDocBundle/issues/2843)) ([105cd75](https://github.com/nelmio/NelmioApiDocBundle/commit/105cd75e533809d8383ad888874079bced6262c3))
+* support zircote/swagger-php ^7.0 ([#2847](https://github.com/nelmio/NelmioApiDocBundle/issues/2847)) ([7dc8bb7](https://github.com/nelmio/NelmioApiDocBundle/commit/7dc8bb7033764b43526f118eef666ec9f98b69dc))
+
+## [5.13.1](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.13.0...v5.13.1) (2026-10-05)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @scalar/api-reference from 1.72.1 to 1.72.2 in /utils ([#2824](https://github.com/nelmio/NelmioApiDocBundle/issues/2824)) ([1eb732a](https://github.com/nelmio/NelmioApiDocBundle/commit/1eb732a5dd5e5a35fc5aeffcad7ee60e7242c174))
+* **deps:** bump redoc from 2.5.3 to 2.5.4 in /utils ([#2813](https://github.com/nelmio/NelmioApiDocBundle/issues/2813)) ([435b20a](https://github.com/nelmio/NelmioApiDocBundle/commit/435b20a1068b668414f4bbbbb370dc8150065b5d))
+
+## [5.13.0](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.12.2...v5.13.0) (2026-10-02)
+
+
+### Features
+
+* **symfony-constraints:** describe `#[Assert\Choice]` with `match: false` as an exclusion ([#2821](https://github.com/nelmio/NelmioApiDocBundle/issues/2821)) ([2246cb2](https://github.com/nelmio/NelmioApiDocBundle/commit/2246cb22e8dd4c19b8f10fa210c9299b125a27df))
+
+
+### Bug Fixes
+
+* Allow manual overwriting of UnionTypes ([#2815](https://github.com/nelmio/NelmioApiDocBundle/issues/2815)) ([48d1f53](https://github.com/nelmio/NelmioApiDocBundle/commit/48d1f5388413c31283644722dffa601e9b1249ec))
+* fall back to the bound of unresolved template types ([#2818](https://github.com/nelmio/NelmioApiDocBundle/issues/2818)) ([45e84f0](https://github.com/nelmio/NelmioApiDocBundle/commit/45e84f04c0aacb3a52f92b86fcfb40d196920697))
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @scalar/api-reference from 1.68.0 to 1.72.1 in /utils ([#2819](https://github.com/nelmio/NelmioApiDocBundle/issues/2819)) ([36d83f7](https://github.com/nelmio/NelmioApiDocBundle/commit/36d83f7022c2b2d883de7619cb28c7a7f47ba515))
+* **deps:** bump dompurify from 3.4.14 to 3.4.16 in /utils ([#2823](https://github.com/nelmio/NelmioApiDocBundle/issues/2823)) ([6a227c7](https://github.com/nelmio/NelmioApiDocBundle/commit/6a227c7cf51e6c4fa85ee0e9e8d2726d77402745))
+* **deps:** bump swagger-ui-dist from 5.32.15 to 5.33.0 in /utils ([#2820](https://github.com/nelmio/NelmioApiDocBundle/issues/2820)) ([ca8b81c](https://github.com/nelmio/NelmioApiDocBundle/commit/ca8b81c892169c2b75325d722d714ca6dac28a85))
+
+## [5.12.2](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.12.1...v5.12.2) (2026-09-14)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @scalar/api-reference from 1.67.0 to 1.68.0 in /utils ([#2807](https://github.com/nelmio/NelmioApiDocBundle/issues/2807)) ([57b7c61](https://github.com/nelmio/NelmioApiDocBundle/commit/57b7c61529e3afdfb858a2f67b4e57c589ab1b51))
+* **deps:** bump swagger-ui-dist from 5.32.14 to 5.32.15 in /utils ([#2806](https://github.com/nelmio/NelmioApiDocBundle/issues/2806)) ([96dac33](https://github.com/nelmio/NelmioApiDocBundle/commit/96dac33399bd5ab43bea3adf2d97e5cbc4a5bd38))
+
+## [5.12.1](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.12.0...v5.12.1) (2026-09-07)
+
+
+### Bug Fixes
+
+* **model-registry:** reserve generated schema names against nested registrations ([#2800](https://github.com/nelmio/NelmioApiDocBundle/issues/2800)) ([3275a03](https://github.com/nelmio/NelmioApiDocBundle/commit/3275a03be706833aa61b7dbd7264a327f9261d40))
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @scalar/api-reference from 1.66.1 to 1.67.0 in /utils ([#2795](https://github.com/nelmio/NelmioApiDocBundle/issues/2795)) ([32bdb0a](https://github.com/nelmio/NelmioApiDocBundle/commit/32bdb0aa56db93d4c5307b048f54ff082ab7fb71))
+* **deps:** bump @stoplight/elements from 9.0.24 to 9.0.25 in /utils ([9066109](https://github.com/nelmio/NelmioApiDocBundle/commit/9066109dc3a2f712668be42cacaa4dfdc73db75d))
+
+## [5.12.0](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.11.1...v5.12.0) (2026-09-03)
+
+
+### Features
+
+* pass #[Context] attribute data to property describers ([#2722](https://github.com/nelmio/NelmioApiDocBundle/issues/2722)) ([f868135](https://github.com/nelmio/NelmioApiDocBundle/commit/f86813575f4e7a0ff98ba2ed487afd1ff41f5091))
+* **type-describer:** add stoppable type describer support ([#2793](https://github.com/nelmio/NelmioApiDocBundle/issues/2793)) ([ee12d2f](https://github.com/nelmio/NelmioApiDocBundle/commit/ee12d2fd16f06108c891d9114cce8bca50ea9e35))
+
+
+### Bug Fixes
+
+* **#2790:** ReflectionReader only substitutes prefixes on methods ([#2791](https://github.com/nelmio/NelmioApiDocBundle/issues/2791)) ([f0f2b01](https://github.com/nelmio/NelmioApiDocBundle/commit/f0f2b01ae665d596811e9c4c571b468f74f030a9))
+* **type-describer:** register autoconfiguration for `TypeDescriberInterface` ([ee12d2f](https://github.com/nelmio/NelmioApiDocBundle/commit/ee12d2fd16f06108c891d9114cce8bca50ea9e35))
+
+## [5.11.1](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.11.0...v5.11.1) (2026-08-12)
+
+
+### Bug Fixes
+
+* harden OpenAPI generation for FrankenPHP / long-lived workers ([#2772](https://github.com/nelmio/NelmioApiDocBundle/issues/2772)) ([7b8ab07](https://github.com/nelmio/NelmioApiDocBundle/commit/7b8ab074d6a01308d96eeebeeb3d682dedadcdd0))
+
+## [5.11.0](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.10.3...v5.11.0) (2026-08-03)
+
+
+### Features
+
+* Add support for the query http method ([#2732](https://github.com/nelmio/NelmioApiDocBundle/issues/2732)) ([a46818f](https://github.com/nelmio/NelmioApiDocBundle/commit/a46818fde0f4351c4628580c909c6e80f9aac852))
+
+
+### Bug Fixes
+
+* **deps:** require zircote/swagger-php &gt;= 5.7.8 for the query method ([#2782](https://github.com/nelmio/NelmioApiDocBundle/issues/2782)) ([1eef066](https://github.com/nelmio/NelmioApiDocBundle/commit/1eef066c3d3b2abd4b491f0dc8ffa357d45b186f))
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @scalar/api-reference from 1.57.5 to 1.62.5 in /utils ([#2769](https://github.com/nelmio/NelmioApiDocBundle/issues/2769)) ([cabb52e](https://github.com/nelmio/NelmioApiDocBundle/commit/cabb52e8406aba7cc93f82a568fa11215ad283ad))
+* **deps:** bump @scalar/api-reference from 1.62.5 to 1.64.0 in /utils ([#2780](https://github.com/nelmio/NelmioApiDocBundle/issues/2780)) ([e2b085c](https://github.com/nelmio/NelmioApiDocBundle/commit/e2b085c7abbe83c10492c6fc8dc990fc44ee4fb0))
+* **deps:** bump @stoplight/elements from 9.0.21 to 9.0.24 in /utils ([#2774](https://github.com/nelmio/NelmioApiDocBundle/issues/2774)) ([c8f3e4e](https://github.com/nelmio/NelmioApiDocBundle/commit/c8f3e4ec890f7ee3ece122926ae936a5df6f72f5))
+* **deps:** bump swagger-ui-dist from 5.32.6 to 5.32.11 in /utils ([#2777](https://github.com/nelmio/NelmioApiDocBundle/issues/2777)) ([9654f06](https://github.com/nelmio/NelmioApiDocBundle/commit/9654f06889e7683a74dffdd21f0048b920894a90))
+
+## [5.10.3](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.10.2...v5.10.3) (2026-06-01)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @scalar/api-reference from 1.55.3 to 1.57.5 in /utils ([#2746](https://github.com/nelmio/NelmioApiDocBundle/issues/2746)) ([8ea5151](https://github.com/nelmio/NelmioApiDocBundle/commit/8ea51517088be6e1e96cf284be03c2e95e1ecd49))
+* **deps:** bump @stoplight/elements from 9.0.19 to 9.0.21 in /utils ([#2751](https://github.com/nelmio/NelmioApiDocBundle/issues/2751)) ([935888a](https://github.com/nelmio/NelmioApiDocBundle/commit/935888a6e9e006d746dbaec7f52dd49cd6d5dbed))
+* **deps:** bump redoc from 2.5.2 to 2.5.3 in /utils ([#2750](https://github.com/nelmio/NelmioApiDocBundle/issues/2750)) ([2c13846](https://github.com/nelmio/NelmioApiDocBundle/commit/2c13846cb4c504b2eb0a993241d6971c3c027a65))
+* **deps:** bump swagger-ui-dist from 5.32.5 to 5.32.6 in /utils ([#2744](https://github.com/nelmio/NelmioApiDocBundle/issues/2744)) ([983cfde](https://github.com/nelmio/NelmioApiDocBundle/commit/983cfde917ff917748fc75682267a45a7f4d2e08))
+
+## [5.10.2](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.10.1...v5.10.2) (2026-05-08)
+
+
+### Bug Fixes
+
+* **config:** root vendor extensions get ignored ([#2739](https://github.com/nelmio/NelmioApiDocBundle/issues/2739)) ([b80b612](https://github.com/nelmio/NelmioApiDocBundle/commit/b80b612d5b03058a260ffb640e0afb9844e1e9d2))
+
+## [5.10.1](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.10.0...v5.10.1) (2026-05-08)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @scalar/api-reference from 1.52.0 to 1.52.1 in /utils ([#2723](https://github.com/nelmio/NelmioApiDocBundle/issues/2723)) ([5522bd9](https://github.com/nelmio/NelmioApiDocBundle/commit/5522bd9c64cc897ff71a88c246a61c97dc1a0ebb))
+* **deps:** bump @scalar/api-reference from 1.52.1 to 1.55.3 in /utils ([#2737](https://github.com/nelmio/NelmioApiDocBundle/issues/2737)) ([f00777b](https://github.com/nelmio/NelmioApiDocBundle/commit/f00777b13b55790faf7cb0bac7f004679f4234cb))
+* **deps:** bump @stoplight/elements from 9.0.16 to 9.0.19 in /utils ([#2731](https://github.com/nelmio/NelmioApiDocBundle/issues/2731)) ([19142fb](https://github.com/nelmio/NelmioApiDocBundle/commit/19142fbb3a5b484ebc3d3ded7ef9777b74a108e4))
+* **deps:** bump swagger-ui-dist from 5.32.1 to 5.32.2 in /utils ([#2724](https://github.com/nelmio/NelmioApiDocBundle/issues/2724)) ([076b2a0](https://github.com/nelmio/NelmioApiDocBundle/commit/076b2a07f29d03d9c7cf266edc6ab76b1d6519a3))
+* **deps:** bump swagger-ui-dist from 5.32.2 to 5.32.5 in /utils ([#2738](https://github.com/nelmio/NelmioApiDocBundle/issues/2738)) ([13d09d4](https://github.com/nelmio/NelmioApiDocBundle/commit/13d09d4783b922a599b51a7a1e21f2278d479f1c))
+
+## [5.10.0](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.9.5...v5.10.0) (2026-04-10)
+
+
+### Features
+
+* add support for Scalar UI ([#2711](https://github.com/nelmio/NelmioApiDocBundle/issues/2711)) ([3c80aa6](https://github.com/nelmio/NelmioApiDocBundle/commit/3c80aa6a253d6cf0f5b1405f4b3734d2e0cd0d3d))
+
+
+### Bug Fixes
+
+* exclude BackedEnum from TranslatablePropertyDescriber ([#2692](https://github.com/nelmio/NelmioApiDocBundle/issues/2692)) ([2c40b2e](https://github.com/nelmio/NelmioApiDocBundle/commit/2c40b2e182ba0c03417cc27c20e3229342671d12)), closes [#2507](https://github.com/nelmio/NelmioApiDocBundle/issues/2507)
+* **phpstan:** apply phpstan fixes ([#2721](https://github.com/nelmio/NelmioApiDocBundle/issues/2721)) ([3cbe708](https://github.com/nelmio/NelmioApiDocBundle/commit/3cbe70805aaa589f282a550529f87c1ba5568f7c))
+* prevent nullable from triggering oneOf wrapping in JMSModelDescriber ([#2693](https://github.com/nelmio/NelmioApiDocBundle/issues/2693)) ([7167809](https://github.com/nelmio/NelmioApiDocBundle/commit/716780994ebc0d39a0e2a721c67661025e877c0f)), closes [#2565](https://github.com/nelmio/NelmioApiDocBundle/issues/2565)
+* use FQCN as deduplication key to prevent model merge across namespaces ([#2694](https://github.com/nelmio/NelmioApiDocBundle/issues/2694)) ([25e8b98](https://github.com/nelmio/NelmioApiDocBundle/commit/25e8b9825299d7054a34fe3e5fb320410e084810))
+
+
+### Miscellaneous Chores
+
+* **deps:** bump swagger-ui-dist from 5.32.0 to 5.32.1 in /utils ([#2712](https://github.com/nelmio/NelmioApiDocBundle/issues/2712)) ([b5d5e1f](https://github.com/nelmio/NelmioApiDocBundle/commit/b5d5e1f6c1dbc89beb8c0e1d0ca9366140d33fb9))
+* support zircote/swagger-php ^6.0 ([#2717](https://github.com/nelmio/NelmioApiDocBundle/issues/2717)) ([3add4a7](https://github.com/nelmio/NelmioApiDocBundle/commit/3add4a7dfa18b97ce341b8f4129b4eb987aa617f))
+* **ui:** update scalar & stoplight files ([#2719](https://github.com/nelmio/NelmioApiDocBundle/issues/2719)) ([94d113b](https://github.com/nelmio/NelmioApiDocBundle/commit/94d113b15c26234c17d4a6499096f3242ece581e))
+
+## [5.9.5](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.9.4...v5.9.5) (2026-03-04)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @stoplight/elements from 9.0.15 to 9.0.16 in /utils ([#2702](https://github.com/nelmio/NelmioApiDocBundle/issues/2702)) ([ff5783b](https://github.com/nelmio/NelmioApiDocBundle/commit/ff5783b5276a25d6a58e7d0b1f4beb4c69754936))
+* **deps:** bump swagger-ui-dist from 5.31.0 to 5.32.0 in /utils ([#2703](https://github.com/nelmio/NelmioApiDocBundle/issues/2703)) ([3d64d5b](https://github.com/nelmio/NelmioApiDocBundle/commit/3d64d5b4e4eae0044917591fe80ea19377b7feb4))
+
+## [5.9.4](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.9.3...v5.9.4) (2026-02-20)
+
+
+### Bug Fixes
+
+* `#[MapRequestPayload]` & `#[MapUploadedFile]` combined on same route ([#2689](https://github.com/nelmio/NelmioApiDocBundle/issues/2689)) ([4ff48e7](https://github.com/nelmio/NelmioApiDocBundle/commit/4ff48e75958072feffe62a271cf8d0930602c909))
+* Choice(multiple: true) warning with string[] and type_info ([#2690](https://github.com/nelmio/NelmioApiDocBundle/issues/2690)) ([1c608db](https://github.com/nelmio/NelmioApiDocBundle/commit/1c608dbba2eb9b9d107575bd611d6b1180b0aa67))
+* Count constraint uses minProperties/maxProperties for maps ([#2688](https://github.com/nelmio/NelmioApiDocBundle/issues/2688)) ([e8196ef](https://github.com/nelmio/NelmioApiDocBundle/commit/e8196efc04a8a38cd19e6965c907691cf56a05dc))
+* LegacyType deprecation warning in Configuration ([#2687](https://github.com/nelmio/NelmioApiDocBundle/issues/2687)) ([3c06392](https://github.com/nelmio/NelmioApiDocBundle/commit/3c06392601f939d0f3e859b5ca7d44bcc9728d91))
+
+## [5.9.3](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.9.2...v5.9.3) (2026-02-04)
+
+
+### Bug Fixes
+
+* **composer:** conflict for symfony/property-info versions ([#2685](https://github.com/nelmio/NelmioApiDocBundle/issues/2685)) ([d9f7213](https://github.com/nelmio/NelmioApiDocBundle/commit/d9f7213b23c13cb0e0ab6dc7f87db84feb8ac5fb))
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @stoplight/elements from 9.0.13 to 9.0.15 in /utils ([#2676](https://github.com/nelmio/NelmioApiDocBundle/issues/2676)) ([19c2ab5](https://github.com/nelmio/NelmioApiDocBundle/commit/19c2ab5c6ba321c1a6983ec80b8958ec2e572abc))
+* **gitattributes:** exclude dev configs ([#2683](https://github.com/nelmio/NelmioApiDocBundle/issues/2683)) ([65dfa87](https://github.com/nelmio/NelmioApiDocBundle/commit/65dfa874ce520119e7b8dd9bcb0b8f405ec8e015))
+
+## [5.9.2](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.9.1...v5.9.2) (2026-01-08)
+
+
+### Bug Fixes
+
+* **config:** set `type_info` default correctly in Symfony 8 ([#2670](https://github.com/nelmio/NelmioApiDocBundle/issues/2670)) ([3e65701](https://github.com/nelmio/NelmioApiDocBundle/commit/3e65701a5a38279c8b65d062878cdb57354d675d))
+
+## [5.9.1](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.9.0...v5.9.1) (2026-01-08)
+
+
+### Bug Fixes
+
+* **swagger-ui:** dark mode ui background color ([#2665](https://github.com/nelmio/NelmioApiDocBundle/issues/2665)) ([0303e94](https://github.com/nelmio/NelmioApiDocBundle/commit/0303e941ca97ea0a7d080402d8f127cd4bf0050b))
+
+
+### Miscellaneous Chores
+
+* **phpdocumentor:** bump support for reflection-docblock & type-resolver ([#2666](https://github.com/nelmio/NelmioApiDocBundle/issues/2666)) ([75a543d](https://github.com/nelmio/NelmioApiDocBundle/commit/75a543ddc4df36ba5b1bee497c75cbdb39006da8))
+
+## [5.9.0](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.8.3...v5.9.0) (2026-01-02)
+
+
+### Features
+
+* Add support for static callbacks in Symfony choice constraints ([#2659](https://github.com/nelmio/NelmioApiDocBundle/issues/2659)) ([4d2f627](https://github.com/nelmio/NelmioApiDocBundle/commit/4d2f627498aa898746b21180953ab159aeb0dea7))
+
+
+### Bug Fixes
+
+* **OpenApiPhpDescriber:** Set annotation name from context, if empty ([#2658](https://github.com/nelmio/NelmioApiDocBundle/issues/2658)) ([eedb169](https://github.com/nelmio/NelmioApiDocBundle/commit/eedb1695ee8644fa0209a7b4f1566bfe4d98bcda))
+
+## [5.8.3](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.8.2...v5.8.3) (2026-01-02)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @stoplight/elements from 9.0.12 to 9.0.13 in /utils ([#2648](https://github.com/nelmio/NelmioApiDocBundle/issues/2648)) ([57d40e3](https://github.com/nelmio/NelmioApiDocBundle/commit/57d40e30ca754e4531bcc922a984abd872baf64c))
+* **deps:** bump swagger-ui-dist from 5.30.2 to 5.30.3 in /utils ([#2639](https://github.com/nelmio/NelmioApiDocBundle/issues/2639)) ([8c804b9](https://github.com/nelmio/NelmioApiDocBundle/commit/8c804b9d8b10b3717b53492b455801e04589dde3))
+* **deps:** bump swagger-ui-dist from 5.30.3 to 5.31.0 in /utils ([#2655](https://github.com/nelmio/NelmioApiDocBundle/issues/2655)) ([b7fb331](https://github.com/nelmio/NelmioApiDocBundle/commit/b7fb331138df50159c9e9dda6519c8f6f1575218))
+* **symfony:** support `8.0` ([#2612](https://github.com/nelmio/NelmioApiDocBundle/issues/2612)) ([51d6a51](https://github.com/nelmio/NelmioApiDocBundle/commit/51d6a5146f5e495a8bb538eac28825968b99174e))
+
+## [5.8.2](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.8.1...v5.8.2) (2025-11-28)
+
+
+### Bug Fixes
+
+* **SplObjectStorage:** `SplObjectStorage::detach()` is deprecated since `8.5`, use method `SplObjectStorage::offsetUnset()` instead ([94f6895](https://github.com/nelmio/NelmioApiDocBundle/commit/94f6895bb4409b7404c9fe7e1b88ae426e8c310a))
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @stoplight/elements from 9.0.11 to 9.0.12 in /utils ([#2625](https://github.com/nelmio/NelmioApiDocBundle/issues/2625)) ([e54c6c2](https://github.com/nelmio/NelmioApiDocBundle/commit/e54c6c2987b7349dfd7e14fc9d7b8e65afb9905d))
+
 ## [5.8.1](https://github.com/nelmio/NelmioApiDocBundle/compare/v5.8.0...v5.8.1) (2025-11-14)
 
 

@@ -23,6 +23,7 @@ use Nelmio\ApiDocBundle\Tests\Functional\Entity\NestedGroup\JMSPicture;
 use Nelmio\ApiDocBundle\Tests\Functional\Entity\PrivateProtectedExposure;
 use Nelmio\ApiDocBundle\Tests\Functional\Entity\SymfonyConstraintsWithValidationGroups;
 use Nelmio\ApiDocBundle\Tests\Functional\ModelDescriber\NameConverter;
+use Nelmio\ApiDocBundle\Tests\Functional\ModelDescriber\StoppableValueObjectDescriber;
 use Nelmio\ApiDocBundle\Tests\Functional\ModelDescriber\VirtualTypeClassDoesNotExistsHandlerDefinedDescriber;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
@@ -32,6 +33,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Component\HttpKernel\Kernel;
+use Symfony\Component\PropertyInfo\Type as LegacyType;
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
 class TestKernel extends Kernel
@@ -62,8 +64,11 @@ class TestKernel extends Kernel
             new ApiPlatformBundle(),
             new NelmioApiDocBundle(),
             new TestBundle(),
-            new FOSRestBundle(),
         ];
+
+        if (self::USE_FOSREST === $this->flag) {
+            $bundles[] = new FOSRestBundle();
+        }
 
         if (self::USE_JMS === $this->flag || self::USE_BAZINGA === $this->flag) {
             $bundles[] = new JMSSerializerBundle();
@@ -128,30 +133,24 @@ class TestKernel extends Kernel
 
         $c->loadFromExtension('twig', [
             'strict_variables' => '%kernel.debug%',
-            'exception_controller' => null,
         ]);
 
         $c->loadFromExtension('api_platform', [
-            'keep_legacy_inflector' => false,
             'mapping' => ['paths' => [
                 '%kernel.project_dir%/tests/Functional/EntityExcluded/ApiPlatform3',
             ]],
         ]);
 
-        $c->loadFromExtension('fos_rest', [
-            'format_listener' => [
-                'rules' => [
-                    [
-                        'path' => '^/',
-                        'fallback_format' => 'json',
+        if (self::USE_FOSREST === $this->flag) {
+            $c->loadFromExtension('fos_rest', [
+                'format_listener' => [
+                    'rules' => [
+                        [
+                            'path' => '^/',
+                            'fallback_format' => 'json',
+                        ],
                     ],
                 ],
-            ],
-        ]);
-
-        // If FOSRestBundle 2.8
-        if (class_exists(\FOS\RestBundle\EventListener\ResponseStatusCodeListener::class)) {
-            $c->loadFromExtension('fos_rest', [
                 'exception' => [
                     'enabled' => false,
                     'exception_listener' => false,
@@ -205,7 +204,7 @@ class TestKernel extends Kernel
 
         // Filter routes
         $c->loadFromExtension('nelmio_api_doc', [
-            'type_info' => self::USE_TYPE_INFO === $this->flag,
+            'type_info' => !class_exists(LegacyType::class) || self::USE_TYPE_INFO === $this->flag,
             'html_config' => [
                 'assets_mode' => AssetsMode::BUNDLE,
             ],
@@ -308,6 +307,10 @@ class TestKernel extends Kernel
         $def = new Definition(VirtualTypeClassDoesNotExistsHandlerDefinedDescriber::class);
         $def->addTag('nelmio_api_doc.model_describer');
         $c->setDefinition('nelmio.test.jms.virtual_type.describer', $def);
+
+        $def = new Definition(StoppableValueObjectDescriber::class);
+        $def->addTag('nelmio_api_doc.type_describer');
+        $c->setDefinition('nelmio.test.stoppable_value_object.type_describer', $def);
 
         $c->register('serializer.name_converter.custom', NameConverter::class)
             ->setDecoratedService('serializer.name_converter.metadata_aware')

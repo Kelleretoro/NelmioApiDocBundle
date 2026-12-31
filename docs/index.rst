@@ -37,6 +37,78 @@ Open a command console, enter your project directory and execute the following c
 
 By default, only routes under ``/api`` are documented. Update the regexp at ``nelmio_api_doc.areas.path_patterns`` in ``config/packages/nelmio_api_doc.yaml`` to change this policy.
 
+To browse your documentation with a UI, you need to enable a UI route. If you're using **Flex**, the installer should have created a ``config/routes/nelmio_api_doc.yaml`` file with a JSON route enabled and the UI route commented out. Uncomment the UI of your choice (all UIs require the ``twig`` and ``asset`` packages):
+
+.. configuration-block::
+
+    .. code-block:: yaml
+
+        # config/routes/nelmio_api_doc.yaml
+        app.swagger:
+            path: /api/doc.json
+            methods: GET
+            defaults: { _controller: nelmio_api_doc.controller.swagger }
+
+        # YAML formatted
+        app.swagger_yaml:
+            path: /api/doc.yaml
+            methods: GET
+            defaults: { _controller: nelmio_api_doc.controller.swagger_yaml }
+
+        # Uncomment one of the following to enable a documentation UI:
+        app.swagger_ui:
+            path: /api/doc
+            methods: GET
+            defaults: { _controller: nelmio_api_doc.controller.swagger_ui }
+
+        # app.redocly:
+        #     path: /api/doc
+        #     methods: GET
+        #     defaults: { _controller: nelmio_api_doc.controller.redocly }
+
+        # app.stoplight:
+        #     path: /api/doc
+        #     methods: GET
+        #     defaults: { _controller: nelmio_api_doc.controller.stoplight }
+
+        # app.scalar:
+        #     path: /api/doc
+        #     methods: GET
+        #     defaults: { _controller: nelmio_api_doc.controller.scalar }
+
+    .. code-block:: php
+
+        // config/routes/nelmio_api_doc.php
+        use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
+
+        return static function (RoutingConfigurator $routes): void {
+            $routes->add('app.swagger', '/api/doc.json')
+                ->controller('nelmio_api_doc.controller.swagger')
+                ->methods(['GET']);
+
+            // # YAML formatted
+            $routes->add('app.swagger_yaml', '/api/doc.yaml')
+                ->controller('nelmio_api_doc.controller.swagger_yaml')
+                ->methods(['GET']);
+
+            // Uncomment one of the following to enable a documentation UI:
+            $routes->add('app.swagger_ui', '/api/doc')
+                ->controller('nelmio_api_doc.controller.swagger_ui')
+                ->methods(['GET']);
+
+            // $routes->add('app.redocly', '/api/doc')
+            //     ->controller('nelmio_api_doc.controller.redocly')
+            //     ->methods(['GET']);
+
+            // $routes->add('app.stoplight', '/api/doc')
+            //     ->controller('nelmio_api_doc.controller.stoplight')
+            //     ->methods(['GET']);
+
+            // $routes->add('app.scalar', '/api/doc')
+            //     ->controller('nelmio_api_doc.controller.scalar')
+            //     ->methods(['GET']);
+        };
+
 .. note::
 
     If you're not using Flex, then add the bundle to your kernel::
@@ -55,59 +127,25 @@ By default, only routes under ``/api`` are documented. Update the regexp at ``ne
             }
         }
 
-    To browse your documentation with an UI, register one of the following route:
+    Then register the routes manually in ``config/routes.yaml`` (same format as shown above).
 
-    .. code-block:: yaml
+As you just installed the bundle, you'll likely see routes you don't want in
+your documentation such as ``/_profiler/``. To fix this, you can filter the
+routes that are documented by configuring the bundle:
 
-        # config/routes.yaml
-        app.swagger_ui:
-            path: /api/doc
-            methods: GET
-            defaults: { _controller: nelmio_api_doc.controller.swagger_ui }
+.. code-block:: yaml
 
-    .. code-block:: yaml
-
-        # config/routes.yaml
-        app.redocly:
-            path: /api/doc
-            methods: GET
-            defaults: { _controller: nelmio_api_doc.controller.redocly }
-
-    .. code-block:: yaml
-
-        # config/routes.yaml
-        app.stoplight:
-            path: /api/doc
-            methods: GET
-            defaults: { _controller: nelmio_api_doc.controller.stoplight }
-
-    If you also want to expose it in JSON, register this route:
-
-    .. code-block:: yaml
-
-        # config/routes.yaml
-        app.swagger:
-            path: /api/doc.json
-            methods: GET
-            defaults: { _controller: nelmio_api_doc.controller.swagger }
-
-    As you just installed the bundle, you'll likely see routes you don't want in
-    your documentation such as ``/_profiler/``. To fix this, you can filter the
-    routes that are documented by configuring the bundle:
-
-    .. code-block:: yaml
-
-        # config/packages/nelmio_api_doc.yaml
-        nelmio_api_doc:
-            areas:
-                path_patterns: # an array of regexps (document only routes under /api, except /api/doc)
-                    - ^/api(?!/doc$)
-                host_patterns: # document only routes with a host of the form api.*
-                    - ^api\.
+    # config/packages/nelmio_api_doc.yaml
+    nelmio_api_doc:
+        areas:
+            path_patterns: # an array of regexps (document only routes under /api, except /api/doc)
+                - ^/api(?!/doc$)
+            host_patterns: # document only routes with a host of the form api.*
+                - ^api\.
 
 .. tip::
 
-     `Twig <https://symfony.com/components/Twig%20Bundle>`_ and `Assets <https://symfony.com/components/asset>`_ packages are needed to use swagger ui.
+     `Twig <https://symfony.com/components/Twig%20Bundle>`_ and `Assets <https://symfony.com/components/asset>`_ packages are needed to use any of the documentation UIs (Swagger UI, Redocly, Stoplight, Scalar).
 
 How does this bundle work?
 --------------------------
@@ -116,7 +154,7 @@ It generates an OpenAPI documentation from your Symfony app thanks to
 **Describers**. One extracts data from SwaggerPHP attributes, one from your
 routes, etc.
 
-If you configured the ``app.swagger_ui`` route above, you can browse your
+If you configured one of the UI routes above (e.g. ``app.swagger_ui``), you can browse your
 documentation at ``http://example.org/api/doc``.
 
 Using the bundle
@@ -173,7 +211,7 @@ To document your routes, you can use the SwaggerPHP attributes and the
         use Nelmio\ApiDocBundle\Attribute\Model;
         use Nelmio\ApiDocBundle\Attribute\Security;
         use OpenApi\Attributes as OA;
-        use Symfony\Component\Routing\Annotation\Route;
+        use Symfony\Component\Routing\Attribute\Route;
 
         class UserController
         {
@@ -273,7 +311,7 @@ properties and validator constraints. Take the model class below:
 
     .. code-block:: php-attributes
 
-        use Symfony\Component\Serializer\Annotation\Groups;
+        use Symfony\Component\Serializer\Attribute\Groups;
         use Symfony\Component\Validator\Constraints as Assert;
 
         class UserDto
@@ -333,6 +371,59 @@ that property type to not be nullable, for example.
                 ]
             ))
         )]
+
+Serializer context
+~~~~~~~~~~~~~~~~~~
+
+When using the Symfony serializer, the ``#[Context]`` attribute is taken into account
+when describing a model. It can be placed on a property, on a getter, or on the class
+itself, and the context it declares is merged into the context used to describe that
+property:
+
+.. configuration-block::
+
+    .. code-block:: php-attributes
+
+        use Nelmio\ApiDocBundle\ModelDescriber\EnumModelDescriber;
+        use Symfony\Component\Serializer\Attribute\Context;
+
+        enum ArticleType: string
+        {
+            case DRAFT = 'draft';
+            case FINAL = 'final';
+        }
+
+        class Article
+        {
+            // documented with the enum values ("draft", "final")
+            public ArticleType $type;
+
+            // documented with the enum names ("DRAFT", "FINAL"), requires a backed enum
+            #[Context([EnumModelDescriber::FORCE_NAMES => true])]
+            public ArticleType $typeByName;
+
+            // documented using the `preview` serialization group
+            #[Context(['groups' => ['preview']])]
+            public Author $author;
+        }
+
+The context declared by the ``#[Context]`` attribute wins over the context declared by
+the ``#[Model]`` that references the class, but only for the keys it declares. A
+``#[Context]`` restricted to serialization groups is applied only when the model is
+documented with one of those groups:
+
+.. configuration-block::
+
+    .. code-block:: php-attributes
+
+        #[Context(context: [EnumModelDescriber::FORCE_NAMES => true], groups: ['preview'])]
+
+Only the top-level groups of the ``#[Model]`` are taken into account here. A per-property
+override such as ``groups: ['author' => ['preview']]`` does not activate it.
+
+The resulting context is also inherited by every model nested below the property, so a
+``#[Context]`` on an object property applies to that object and to everything it
+contains.
 
 Symfony Form types
 ~~~~~~~~~~~~~~~~~~
@@ -470,6 +561,7 @@ If you need more complex features, take a look at:
     security
     symfony_attributes
     configuration_reference
+    frankenphp
     faq
     community
 

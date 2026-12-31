@@ -23,7 +23,7 @@ use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\FormConfigInterface;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
-use Symfony\Component\PropertyInfo\Type;
+use Symfony\Component\TypeInfo\Type;
 
 class FormModelDescriberTest extends TestCase
 {
@@ -33,7 +33,7 @@ class FormModelDescriberTest extends TestCase
         $formConfigMock = $this->createMock(FormConfigInterface::class);
         $formConfigMock->expects(self::exactly($csrfProtectionEnabled ? 2 : 1))
             ->method('getOption')
-            ->willReturnCallback(function (string $option, $default) use ($csrfProtectionEnabled, $tokenName) {
+            ->willReturnCallback(static function (string $option, $default) use ($csrfProtectionEnabled, $tokenName) {
                 if ('csrf_protection' === $option) {
                     return $csrfProtectionEnabled;
                 }
@@ -56,7 +56,7 @@ class FormModelDescriberTest extends TestCase
             ->willReturn($formMock);
 
         $api = new OpenApi();
-        $model = new Model(new Type(Type::BUILTIN_TYPE_OBJECT, false, FormType::class));
+        $model = new Model(Type::object(FormType::class));
         $schema = $this->initSchema();
         $modelRegistry = new ModelRegistry([], $api);
 
@@ -66,7 +66,7 @@ class FormModelDescriberTest extends TestCase
         $describer->describe($model, $schema);
 
         if ($expectProperty) {
-            $filteredProperties = array_filter($schema->properties, function (Property $property) use ($tokenName) {
+            $filteredProperties = array_filter($schema->properties, static function (Property $property) use ($tokenName) {
                 return $property->property === $tokenName;
             });
 
